@@ -19,6 +19,6 @@ laravel_serve(
     build,
     name = "agendaku",
     extra_commands = {
-        "after_deploy": "php artisan migrate --force",
-    },
+    "after_deploy": "php artisan migrate --force && php artisan db:seed --force",
+},
 )
