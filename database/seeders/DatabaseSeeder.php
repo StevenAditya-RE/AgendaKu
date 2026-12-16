@@ -10,12 +10,20 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@agendaku.com'],
-            [
+        $admin = User::where('username', 'admin')
+            ->orWhere('email', 'admin@agendaku.test')
+            ->first();
+
+        if (!$admin) {
+            User::create([
                 'name' => 'Administrator',
+                'username' => 'admin',
+                'email' => 'admin@agendaku.test',
                 'password' => Hash::make('AgendaKu123!'),
-            ]
-        );
+            ]);
+        } elseif (empty($admin->username)) {
+            $admin->username = 'admin';
+            $admin->save();
+        }
     }
 }

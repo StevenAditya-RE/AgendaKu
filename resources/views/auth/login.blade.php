@@ -32,16 +32,26 @@
 
                 <div class="mb-3">
                     <label class="form-label">Username</label>
-                    <input type="text" name="username"
-                           class="form-control"
-                           value="{{ old('username') }}"
-                           required autofocus>
+                    <input
+                        type="text"
+                        name="username"
+                        class="form-control"
+                        value="{{ old('username') }}"
+                        placeholder="Masukkan username"
+                        required
+                        autofocus
+                    >
                 </div>
 
                 <div class="mb-3">
                     <label class="form-label">Password</label>
-                    <input type="password" name="password"
-                           class="form-control" required>
+                    <input
+                        type="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Masukkan password"
+                        required
+                    >
                 </div>
 
                 <button type="submit" class="btn btn-primary w-100">
